@@ -1,0 +1,6 @@
+{"timestamp": "2026-05-20T21:16:17.736924Z", "event": "submission_analyzed", "username": "admin", "role": "admin", "status": "success", "details": "report_id=1; risk=HIGH"}
+{"timestamp": "2026-05-20T21:16:23.838642Z", "event": "reports_listed", "username": "admin", "role": "admin", "status": "success", "details": "list/research"}
+{"timestamp": "2026-05-20T21:16:32.157263Z", "event": "access_denied", "username": "user", "role": "user", "status": "denied", "details": "permission refused"}
+{"timestamp": "2026-05-20T21:30:16.396922Z", "event": "submission_analyzed", "username": "admin", "role": "admin", "status": "success", "details": "report_id=2; risk=HIGH"}
+{"timestamp": "2026-05-20T21:30:22.487139Z", "event": "reports_listed", "username": "admin", "role": "admin", "status": "success", "details": "list/research"}
+{"timestamp": "2026-05-20T21:30:30.722784Z", "event": "access_denied", "username": "user", "role": "user", "status": "denied", "details": "permission refused"}

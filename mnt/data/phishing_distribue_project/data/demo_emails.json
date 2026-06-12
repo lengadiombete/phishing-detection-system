@@ -1,0 +1,20 @@
+[
+  {
+    "sender": "security@fake-bank.xyz",
+    "subject": "URGENT: verify your bank account",
+    "content": "Click http://fake-bank.xyz/login now to confirm your password. Your account will be suspended.",
+    "has_attachment": true
+  },
+  {
+    "sender": "newsletter@example.com",
+    "subject": "Weekly update",
+    "content": "Hello, here is the weekly internal update.",
+    "has_attachment": false
+  },
+  {
+    "sender": "support@service.com",
+    "subject": "Security confirmation required",
+    "content": "Please login using https://bit.ly/verify-now to confirm your account.",
+    "has_attachment": false
+  }
+]

@@ -1,0 +1,9 @@
+Client console
+   |
+   | JSON HTTP
+   v
+API Gateway / SubmissionService :5000
+   |-- HTTP JSON --> AuthService :5001
+   |-- RPC Pyro5 --> AnalysisService :9090
+   |-- HTTP JSON --> AuditService :5002
+   |-- SQLite ----> database/phishing.db
