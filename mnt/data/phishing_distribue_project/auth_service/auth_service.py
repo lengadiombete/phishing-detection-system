@@ -1,21 +1,39 @@
+import os
 from datetime import datetime, timedelta
 import secrets
 from flask import Flask, request, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
+
+# Charge les variables du fichier .env (mots de passe, etc.)
+load_dotenv()
+
+
+def require_env(name):
+    """Lit une variable obligatoire depuis le .env, avec un message clair si elle manque."""
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(
+            f"Variable {name} manquante. Copie .env.example en .env "
+            f"et renseigne les mots de passe avant de lancer le service."
+        )
+    return value
+
 
 app = Flask(__name__)
 
+# Aucun mot de passe n'est ecrit dans le code : tout vient du fichier .env.
 USERS = {
     "admin": {
-        "password_hash": generate_password_hash("admin123"),
+        "password_hash": generate_password_hash(require_env("ADMIN_PASSWORD")),
         "role": "admin"
     },
     "analyst": {
-        "password_hash": generate_password_hash("analyst123"),
+        "password_hash": generate_password_hash(require_env("ANALYST_PASSWORD")),
         "role": "analyst"
     },
     "user": {
-        "password_hash": generate_password_hash("user123"),
+        "password_hash": generate_password_hash(require_env("USER_PASSWORD")),
         "role": "user"
     }
 }

@@ -1,6 +1,7 @@
 # Plateforme distribuée de détection et qualification d'e-mails de phishing
 
-Projet de fin de semestre - Applications réparties et cybersécurité.
+Projet de fin de semestre — Applications réparties et cybersécurité.
+Auteur : Michael Lengadio — EIDIA, Université Euromed de Fès.
 
 ## Objectif
 
@@ -33,9 +34,30 @@ API Gateway / SubmissionService :5000
 pip install -r requirements.txt
 ```
 
+## Configuration (.env)
+
+Les mots de passe ne sont **pas** écrits dans le code. Ils sont lus depuis un fichier `.env`
+qui reste sur ta machine et n'est jamais poussé sur GitHub.
+
+1. Copie le modèle :
+
+```bash
+cp .env.example .env
+```
+
+2. Ouvre `.env` et mets tes propres mots de passe :
+
+```text
+ADMIN_PASSWORD=ton_mot_de_passe
+ANALYST_PASSWORD=ton_mot_de_passe
+USER_PASSWORD=ton_mot_de_passe
+```
+
+Le fichier `.env` est protégé par `.gitignore` : il ne partira jamais sur GitHub.
+
 ## Lancement
 
-Ouvrir 4 terminaux.
+Ouvrir 5 terminaux.
 
 ### Terminal 1 : AuthService
 
@@ -74,13 +96,10 @@ python client.py
 
 ## Comptes de test
 
-| Login | Mot de passe | Rôle |
-|---|---|---|
-| admin | admin123 | admin |
-| analyst | analyst123 | analyst |
-| user | user123 | user |
+Pour la démonstration locale, les comptes sont `admin`, `analyst` et `user`.
+Leurs mots de passe sont définis dans ton fichier `.env` (voir la section Configuration).
 
-## Fonctionnalités obligatoires couvertes
+## Fonctionnalités couvertes
 
 - Authentification login/mot de passe.
 - Token de session simple.
@@ -103,7 +122,7 @@ python client.py
 ```bash
 curl -X POST http://localhost:5001/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}'
+  -d '{"username":"admin","password":"VOTRE_MOT_DE_PASSE"}'
 ```
 
 ### Soumission
@@ -124,20 +143,23 @@ curl http://localhost:5000/reports \
 
 ## Sécurité
 
-- Les mots de passe ne sont pas stockés en clair.
+- Les mots de passe sont lus depuis un fichier `.env`, jamais écrits dans le code.
+- Les mots de passe ne sont pas stockés en clair (hachés avec Werkzeug).
 - Les tokens complets ne sont pas journalisés.
 - Les entrées sont limitées en taille.
 - Les rôles sont contrôlés côté serveur.
 - Les erreurs côté client restent génériques.
 - Les logs d'audit sont structurés au format JSON.
 - L'analyse RPC possède un timeout.
+- La base de données (`*.db`) et les logs (`*.log`) ne sont pas poussés sur GitHub.
 
 ## Démonstration attendue
 
-1. Lancer les services.
-2. Se connecter avec `admin`.
-3. Soumettre un e-mail suspect.
-4. Montrer le score HIGH/MEDIUM/LOW.
-5. Lister les signalements.
-6. Se connecter avec `user` et montrer que `/reports` renvoie Forbidden.
-7. Montrer le fichier `audit_service/audit.log`.
+1. Créer son fichier `.env`.
+2. Lancer les services.
+3. Se connecter avec `admin`.
+4. Soumettre un e-mail suspect.
+5. Montrer le score HIGH/MEDIUM/LOW.
+6. Lister les signalements.
+7. Se connecter avec `user` et montrer que `/reports` renvoie Forbidden.
+8. Montrer le fichier `audit_service/audit.log`.

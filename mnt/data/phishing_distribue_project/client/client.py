@@ -1,4 +1,9 @@
+import os
 import requests
+from dotenv import load_dotenv
+
+# Charge les mots de passe depuis le .env (aucun mot de passe en dur ici).
+load_dotenv()
 
 AUTH_LOGIN = "http://localhost:5001/login"
 GATEWAY_SUBMIT = "http://localhost:5000/scan"
@@ -39,10 +44,10 @@ def list_reports(token):
 
 
 if __name__ == "__main__":
-    token = login("admin", "admin123")
+    token = login("admin", os.getenv("ADMIN_PASSWORD"))
     submit_email(token)
     list_reports(token)
 
-    # Démonstration accès refusé : utilisateur simple ne peut pas lister les rapports
-    user_token = login("user", "user123")
+    # Demonstration acces refuse : un utilisateur simple ne peut pas lister les rapports
+    user_token = login("user", os.getenv("USER_PASSWORD"))
     list_reports(user_token)

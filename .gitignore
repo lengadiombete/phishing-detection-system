@@ -1,0 +1,26 @@
+# Secrets - NE JAMAIS pousser sur GitHub
+.env
+*.env
+!.env.example
+
+# Bases de données
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Systeme / editeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
